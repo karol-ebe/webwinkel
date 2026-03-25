@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WVD Meeting Briefing — E-commerce Berlin Expo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy: #0F1629;
+    --navy-mid: #1A2440;
+    --navy-light: #243050;
+    --blue: #2563EB;
+    --blue-lt: #3B82F6;
+    --blue-ghost: #EFF6FF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --green: #16A34A;
+    --amber: #D97706;
+    --red: #DC2626;
+    --green-bg: #DCFCE7;
+    --amber-bg: #FEF3C7;
+    --red-bg: #FEE2E2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F1F5F9;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-bar { width: 48px; height: 4px; background: var(--blue); margin-bottom: 32px; border-radius: 2px; }
+  .cover-label { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #93C5FD; margin-bottom: 20px; font-family: 'DM Mono', monospace; }
+  .cover-title { font-size: 56px; font-weight: 700; color: #FFFFFF; line-height: 1.1; margin-bottom: 24px; }
+  .cover-title span { color: var(--blue-lt); }
+  .cover-sub { font-size: 16px; color: #94A3B8; max-width: 480px; margin-bottom: 48px; }
+  .cover-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 40px; }
+  .cover-stats { display: flex; gap: 48px; }
+  .cover-stat-val { font-size: 36px; font-weight: 700; color: var(--white); font-family: 'DM Mono', monospace; }
+  .cover-stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #64748B; margin-top: 4px; }
+  .cover-badge {
+    position: absolute; bottom: 48px; right: 64px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #64748B;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Nav ── */
+  .top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-nav::-webkit-scrollbar { display: none; }
+  .nav-logo { font-size: 12px; font-weight: 600; color: #93C5FD; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 32px; white-space: nowrap; font-family: 'DM Mono', monospace; }
+  .nav-tab {
+    padding: 0 16px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748B;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: #CBD5E1; }
+  .nav-tab.active { color: #93C5FD; border-bottom-color: var(--blue); }
+
+  /* ── Section ── */
+  .section {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-badge {
+    background: var(--navy);
+    color: #93C5FD;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--text); }
+  .section-count { font-size: 12px; color: var(--muted); margin-left: auto; font-family: 'DM Mono', monospace; }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+  .card-header {
+    background: var(--blue-ghost);
+    display: grid;
+    grid-template-columns: 80px 1fr 220px 140px;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #DBEAFE;
+    gap: 16px;
+  }
+  .time-badge {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue);
+    font-family: 'DM Mono', monospace;
+    background: white;
+    border: 1.5px solid #BFDBFE;
+    border-radius: 6px;
+    padding: 4px 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .time-badge.spontaneous { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 4px; }
+  .company-name { font-size: 16px; font-weight: 700; color: var(--text); }
+  .company-contact { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .company-meta { font-size: 10px; color: #94A3B8; margin-top: 1px; font-family: 'DM Mono', monospace; }
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    justify-self: end;
+  }
+
+  .card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-col {
+    padding: 16px 20px;
+  }
+  .card-col:first-child { border-right: 1px solid var(--border); }
+  .col-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .col-text { font-size: 13px; line-height: 1.55; color: #334155; }
+
+  .bant-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: #FAFAFA;
+  }
+  .bant-cell {
+    padding: 10px 16px;
+    border-right: 1px solid var(--border);
+  }
+  .bant-cell:last-child { border-right: none; }
+  .bant-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .bant-val { font-size: 12px; color: var(--text); display: flex; align-items: flex-start; gap: 5px; }
+  .bant-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .bant-dot.green { background: var(--green); }
+  .bant-dot.yellow { background: var(--amber); }
+  .bant-dot.red { background: var(--red); }
+
+  .angle-row {
+    background: #EFF6FF;
+    padding: 12px 20px;
+    border-top: none;
+  }
+  .angle-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 5px; }
+  .angle-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+  /* ── Category colors ── */
+  .cat-wms        { background: #DBEAFE; color: #1D4ED8; }
+  .cat-payments   { background: #FEF3C7; color: #92400E; }
+  .cat-bnpl       { background: #FEF3C7; color: #92400E; }
+  .cat-pim        { background: #EDE9FE; color: #5B21B6; }
+  .cat-marketplace{ background: #DCFCE7; color: #15803D; }
+  .cat-agency     { background: #F3E8FF; color: #6D28D9; }
+  .cat-logistics  { background: #FEE2E2; color: #991B1B; }
+  .cat-shipping   { background: #FEE2E2; color: #991B1B; }
+  .cat-saas       { background: #E0F2FE; color: #075985; }
+  .cat-tracking   { background: #E0F2FE; color: #075985; }
+  .cat-cms        { background: #FCE7F3; color: #9D174D; }
+  .cat-erp        { background: #FEF9C3; color: #713F12; }
+  .cat-marketing  { background: #FCE7F3; color: #9D174D; }
+  .cat-platform   { background: #DBEAFE; color: #1D4ED8; }
+  .cat-b2b        { background: #EDE9FE; color: #5B21B6; }
+  .cat-oms        { background: #DCFCE7; color: #15803D; }
+  .cat-cro        { background: #FFE4E6; color: #9F1239; }
+  .cat-coldchain  { background: #DBEAFE; color: #1D4ED8; }
+  .cat-freight    { background: #FEE2E2; color: #991B1B; }
+  .cat-email      { background: #FCE7F3; color: #9D174D; }
+  .cat-reviews    { background: #FEF3C7; color: #92400E; }
+  .cat-federation { background: #DCFCE7; color: #15803D; }
+  .cat-cloud      { background: #DBEAFE; color: #1D4ED8; }
+  .cat-ipaas      { background: #FEF9C3; color: #713F12; }
+  .cat-search     { background: #E0F2FE; color: #075985; }
+  .cat-packaging  { background: #FEF3C7; color: #92400E; }
+  .cat-manufacturer{ background: #E0F2FE; color: #075985; }
+  .cat-headless   { background: #EDE9FE; color: #5B21B6; }
+  .cat-conversational { background: #DCFCE7; color: #15803D; }
+
+  /* ── Print / utility ── */
+  .page-break { page-break-before: always; margin-top: 60px; }
+  @media print {
+    .top-nav { display: none !important; }
+    .cover { page-break-after: always; }
+    .card { break-inside: avoid; }
+  }
+
+  .no-confirm { opacity: 0.65; }
+  .confirmed-badge {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 3px; font-family: 'DM Mono', monospace;
+  }
+  .confirmed-badge.yes { background: #DCFCE7; color: #15803D; }
+  .confirmed-badge.no { background: #FEE2E2; color: #991B1B; }
+  .confirmed-badge.tbc { background: #FEF3C7; color: #92400E; }
+
+  footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bar"></div>
+  <div class="cover-label">E-commerce Berlin Expo · Sales Team · Confidential</div>
+  <h1 class="cover-title">Webwinkel<br><span>Vakdagen</span><br>Meeting Briefing</h1>
+  <p class="cover-sub">Company research, BANT qualification &amp; pitch angles for all scheduled meetings across both days — NG and CG reps.</p>
+  <div class="cover-divider"></div>
+  <div class="cover-stats">
+    <div><div class="cover-stat-val">4</div><div class="cover-stat-lbl">Days of Meetings</div></div>
+    <div><div class="cover-stat-val">64</div><div class="cover-stat-lbl">Companies Researched</div></div>
+    <div><div class="cover-stat-val">2</div><div class="cover-stat-lbl">Sales Reps (NG + CG)</div></div>
+  </div>
+  <div class="cover-badge">INTERNAL USE ONLY · DO NOT DISTRIBUTE</div>
+</div>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-logo">Berlin Expo</span>
+  <a class="nav-tab" href="#ng-day1">NG · Day 1</a>
+  <a class="nav-tab" href="#cg-day1">CG · Day 1</a>
+  <a class="nav-tab" href="#cg-day2">CG · Day 2</a>
+  <a class="nav-tab" href="#ng-day2">NG · Day 2</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- NG DAY 1                                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="ng-day1" class="section">
+  <div class="section-header">
+    <span class="section-badge">NG Rep</span>
+    <h2 class="section-title">Day 1 Meetings</h2>
+    <span class="section-count">16 companies</span>
+  </div>
+
+  <!-- Qonfi -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:00</div>
+      <div>
+        <div class="company-name">Qonfi</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-saas" style="justify-self:end;">Product Configurator</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">B2B product configurator SaaS enabling businesses to visually configure complex products. Helps manufacturers and wholesalers sell customizable products online with rules-based configuration engines, visual previews, and order automation. Reduces sales errors and manual quoting time.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Specialized CPQ (Configure, Price, Quote) for e-commerce — rare vertical focus. Native ERP integration for configurable product data. Particularly strong for manufacturing and B2B wholesale sectors that sell complex or spec-driven products online.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Scale-up — selective event spend; ROI pitch needed</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm decision authority for sponsorship on the floor</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE manufacturing sector is core target — perfect fit</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>No confirmed DE push yet — create urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German manufacturing B2B is Qonfi's ideal vertical. Berlin Expo puts them directly in front of DE manufacturers who need CPQ for their online channels. The DE market lags Benelux in product configurator adoption — prime entry window.</div>
+    </div>
+  </div>
+
+  <!-- Boyum IT / Perfion -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:30</div>
+      <div>
+        <div class="company-name">Boyum IT / Perfion</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · Denmark / NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-pim" style="justify-self:end;">PIM / ERP Add-ons</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Boyum IT is a Danish SAP Business One ISV partner offering add-on solutions for ERP optimization. Perfion (a Boyum product) is a Product Information Management system deeply integrated with SAP B1 and Microsoft Dynamics. Used by 1,500+ companies in 60+ countries for managing complex product catalogs across ERP and e-commerce channels.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Best-in-class PIM for SAP Business One ecosystem — most competitors don't go deep into SAP B1. Perfion is the go-to PIM for mid-market manufacturers using SAP B1. Pre-built connectors to Magento, Shopify, WooCommerce and major marketplaces. 20+ years of ERP partner experience.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>1,500+ customers globally — significant events budget available</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm contact is marketing/BD decision maker</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE SAP B1 market is large — strong fit for their PIM</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active European expansion — high interest in DE market</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany has the highest SAP Business One install base in Europe. Perfion's PIM directly solves the product data problem for DE manufacturers selling online. Berlin Expo is their most targeted route to this audience.</div>
+    </div>
+  </div>
+
+  <!-- Parcel4You -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:00</div>
+      <div>
+        <div class="company-name">Parcel4You</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-shipping" style="justify-self:end;">Parcel / Shipping</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch parcel shipping platform for webshops. Multi-carrier comparison and booking, automated label generation, tracking, and returns management. Focused on making parcel shipping affordable and simple for Dutch and Belgian e-commerce businesses. Competitive pricing through volume bundling.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Transparent pricing with no hidden surcharges. Direct API integrations with major NL/BE e-commerce platforms. Returns portal included. Focused exclusively on Benelux SME webshops — better support and pricing than generalist carriers. No minimum volume requirements.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>SME platform — moderate events spend; pitch value clearly</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Identify if contact controls events/marketing spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Cross-border to DE is their natural growth path</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>No confirmed DE expansion; explore readiness</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany is the #1 export destination from NL webshops. Berlin Expo gives Parcel4You access to DE merchants who need affordable cross-border shipping back to NL/BE — and to NL sellers who want to grow into DE.</div>
+    </div>
+  </div>
+
+  <!-- Tweakwise -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:30</div>
+      <div>
+        <div class="company-name">Tweakwise</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-search" style="justify-self:end;">Search &amp; Merchandising</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">SaaS search, navigation and merchandising platform for e-commerce. Powers product search, filters, recommendations, and sorting on webshops. Integrates with Magento, Shopware, Shopify, and custom platforms. 400+ client webshops including major NL/EU brands. Enables advanced personalized search results without custom dev.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Built specifically for e-commerce merchandising — not a generic search engine. Visual merchandising tools let non-technical teams control search results. Strong track record in Dutch market with large NL retailer clients. Fast to deploy; typically live within weeks. Outperforms generic solutions for product-heavy catalogs.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>400+ clients — established SaaS revenue, solid events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm contact is marketing or commercial lead</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Every DE webshop with 1K+ products needs better search</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active growth phase — right time to pitch DE market entry</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German e-commerce retailers consistently underinvest in site search. Tweakwise's ROI story (higher conversion, lower bounce) is a compelling DE pitch. Berlin Expo gives direct access to DE mid-market retailers who feel the pain daily.</div>
+    </div>
+  </div>
+
+  <!-- Staxxer -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:00</div>
+      <div>
+        <div class="company-name">Staxxer</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-saas" style="justify-self:end;">VAT Compliance SaaS</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">EU VAT compliance automation for e-commerce businesses. Handles VAT registration, filing, and reporting across EU countries including OSS (One-Stop-Shop). Used by NL/EU cross-border webshops to eliminate VAT complexity when selling into Germany, France, etc. Also part of the ChannelDock Germany GTM programme (VAT partner).</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Automated VAT filing — not manual consultancy. Directly integrated with e-commerce platforms. Covers all EU VAT regimes including OSS, IOSS, fiscal representation. Specifically designed for cross-border e-commerce sellers, not generic accountancy software. Strategic partner in multiple NL–DE expansion programmes.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Growing SaaS — raised funding; active marketing investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm if contact has events budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Every cross-border seller to DE needs VAT compliance — massive TAM</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>NL–DE expansion programmes already running — high urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Staxxer's product solves the #1 barrier for NL webshops entering DE: VAT complexity. Berlin Expo is full of exactly these businesses. Position them as the DE market entry VAT partner — a clear, compelling narrative for the audience.</div>
+    </div>
+  </div>
+
+  <!-- Marketplace Expert -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:30</div>
+      <div>
+        <div class="company-name">Marketplace Expert</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketplace" style="justify-self:end;">Marketplace Agency</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch marketplace management agency helping brands sell and scale on Amazon, Bol.com, Zalando and other EU marketplaces. Services include listing optimization, advertising (PPC), account management, content creation, and marketplace analytics. Works with brands who want professional marketplace representation.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Specialized in multi-marketplace management — not just Amazon. Strong expertise in the NL market with cross-border capability. Commission-based or retainer model depending on client. Focus on growing brands that don't have internal marketplace expertise. Results-driven approach with transparent reporting.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Agency model — variable depending on client pipeline</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Identify if contact is owner or BD lead</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Amazon.de + Kaufland = primary DE marketplace growth channels</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Depends on current client mix; assess DE exposure</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Marketplace Expert's client brands all want German market access. Berlin Expo is where DE brands and DE marketplace buyers meet. Sponsoring means lead gen for new German brand clients — a direct ROI story.</div>
+    </div>
+  </div>
+
+  <!-- VATai -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:00</div>
+      <div>
+        <div class="company-name">VATai</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · EU</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-saas" style="justify-self:end;">VAT Automation AI</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-powered VAT compliance platform for cross-border e-commerce and digital services. Automates VAT calculation, determination, reporting and OSS filing across the EU. Targets SaaS companies and e-commerce sellers dealing with EU VAT complexity post-Brexit and post-OSS regulations. Real-time tax engine with API-first design.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">AI-native approach to VAT — automated error detection and anomaly flagging. API-first means easy integration into any e-commerce tech stack. Covers both physical goods and digital services (SaaS VAT). Targets the underserved mid-market that can't afford large Big 4 consultancy but needs more than spreadsheets.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>AI startup — likely funded; active growth investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Identify founder or commercial lead for decision</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE VAT is one of the most complex in EU — huge pain point</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>EU VAT enforcement increasing in 2025–26 — urgency is real</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Berlin Expo attracts exactly the NL/EU cross-border sellers who dread German VAT. VATai's pitch writes itself: "sell in Germany without the VAT nightmare." Sponsor the tax compliance session or own the DE market entry track.</div>
+    </div>
+  </div>
+
+  <!-- Swoep.AI -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:30</div>
+      <div>
+        <div class="company-name">Swoep.AI</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-cro" style="justify-self:end;">AI Content / Automation</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-powered content generation platform for e-commerce. Automates creation of product descriptions, SEO content, and marketplace listings at scale. Enables webshops and brands to generate localized, brand-consistent content for multiple channels and languages without manual copywriting effort.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">E-commerce specific AI — not a generic ChatGPT wrapper. Pre-built templates for Bol.com, Amazon, and major EU marketplaces. Multilingual content generation built in — key for DE/NL/FR expansion. Learns brand voice from existing copy. Scales to thousands of SKUs without proportional cost increase.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>AI startup — growth stage; selective spend on events</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Likely founder or head of commercial — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Every NL seller expanding to DE needs German product content</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>AI content adoption accelerating — now is the right moment</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Multilingual content generation is the biggest practical barrier for NL brands entering DE. Swoep.AI solves this directly. Berlin Expo is full of their exact target customer. A demo booth would generate qualified leads immediately.</div>
+    </div>
+  </div>
+
+  <!-- Stockitup -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:00</div>
+      <div>
+        <div class="company-name">Stockitup</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-oms" style="justify-self:end;">Inventory / Forecasting</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-powered inventory forecasting and replenishment platform for e-commerce. Predicts optimal stock levels, automates purchase orders, and prevents both stockouts and overstock situations. Integrates with major e-commerce platforms and marketplaces. Particularly useful for multi-channel sellers managing complex SKU portfolios.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Demand-driven AI forecasting — learns seasonal patterns, promotional uplifts and channel-specific demand signals. Automated PO generation saves hours of manual reordering. Integration-first: connects to Bol, Amazon, Shopify, ERPs without custom dev. Focuses on ROI through capital efficiency — less cash tied up in excess stock.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Scale-up — solid recurring revenue; selective events spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm if contact controls marketing/event budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE expansion creates new inventory complexity — perfect fit</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess their current DE market activity level</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Every DE-expanding NL seller faces new inventory challenges: different demand patterns, new carrier lead times, unfamiliar seasonality. Stockitup solves this exactly. Berlin Expo is their ideal audience — growing multi-channel sellers who feel the pain of inventory miscalculation.</div>
+    </div>
+  </div>
+
+  <!-- Magneto IT -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:30</div>
+      <div>
+        <div class="company-name">Magneto IT Solutions</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL / India</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-agency" style="justify-self:end;">E-commerce Dev Agency</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Global e-commerce development agency with NL office. Specialises in Magento/Adobe Commerce, Shopify, and custom e-commerce builds. Offshore dev model (India-based team) with European client management. Works with mid-market to enterprise B2C and B2B clients. Also provides consulting, performance optimisation, and platform migrations.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Cost advantage through offshore model while maintaining European account management and quality. Strong Magento/Adobe Commerce expertise. Proven track record in EU B2B e-commerce implementations. Multi-platform capability across Shopify, Magento, custom headless. 300+ projects delivered globally.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Global agency — solid revenue; dedicated events/BD budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm NL contact's authority over EU marketing spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE clients are high-value — Berlin Expo is a lead gen goldmine</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active European expansion — perfect timing</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German mid-market e-commerce brands are actively seeking agency partners for Magento migrations and platform builds. Berlin Expo is where these decisions get made. A well-placed booth generates 6-figure project leads for Magneto IT.</div>
+    </div>
+  </div>
+
+  <!-- QLS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:00</div>
+      <div>
+        <div class="company-name">QLS</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-shipping" style="justify-self:end;">Label / Shipping SaaS</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch shipping label software and API platform for webshops. Enables automated label generation, multi-carrier management, and shipment tracking. Used by webshops to integrate their e-commerce platform with PostNL, DHL, DPD and other carriers. Focused on making shipping operations faster and error-free for online retailers.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Developer-friendly API with extensive documentation. Pre-built plugins for Shopware, WooCommerce, Magento, and custom platforms. Strong focus on Dutch/Benelux market with excellent local carrier coverage. Multi-carrier routing based on rules — automatically choose cheapest or fastest carrier per order. Real-time tracking for all carriers in one dashboard.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Established SaaS — solid base; confirm events allocation</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm who owns commercial/marketing decisions</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE carrier landscape (DHL, Hermes, DPD) is highly relevant</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>DE carrier coverage needed before pitch — assess status</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Every NL webshop shipping to Germany needs German carrier integration. Berlin Expo is where these sellers are. QLS can position themselves as the "DE-ready" shipping label platform — a straightforward value prop for the audience.</div>
+    </div>
+  </div>
+
+  <!-- Multisafepay -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:30</div>
+      <div>
+        <div class="company-name">MultiSafepay</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · Amsterdam, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-payments" style="justify-self:end;">PSP / Payments</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch payment service provider (PSP) founded 1999. Offers 200+ payment methods globally, including iDEAL, BNPL, cards, and local methods. Full payment orchestration: acquiring, gateway, risk management. 18,000+ webshops using their platform. Particularly strong in NL/BE market with growing EU presence. Self-service onboarding and transparent pricing.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Truly independent PSP (not reselling other gateways). 200+ payment methods in one integration. Free plugins for 25+ e-commerce platforms. Competitive pricing with no monthly fees for basic accounts. Strong developer community and documentation. Dutch-born = deep iDEAL expertise. ISO 27001 and PCI DSS certified.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>18,000+ clients — established revenue; solid events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm marketing/commercial authority on contact</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE local methods (SEPA, Klarna, Sofort) = key DE expansion value</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active EU expansion — Berlin Expo is a natural fit</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German payment methods (Sofort, SEPA, Klarna) are exactly what NL webshops expanding to DE need. MultiSafepay already covers them. Berlin Expo positions them as the "German-ready PSP" for NL sellers — a story that writes itself.</div>
+    </div>
+  </div>
+
+  <!-- Rinkel -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:00</div>
+      <div>
+        <div class="company-name">Rinkel</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-saas" style="justify-self:end;">Business Phone / CS</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch business phone and customer service platform for webshops. Provides virtual phone numbers (including DE numbers), call routing, WhatsApp Business integration, and customer service tools. Designed for e-commerce companies wanting professional customer contact without a full call centre. App-based; teams can work from any device.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">E-commerce specific design — built for webshops, not generic businesses. WhatsApp Business integration included. Local DE phone numbers available — critical for trust when selling to German consumers. Affordable monthly plans with no hardware required. Customer context shown before answering calls (order history integration).</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Growing SaaS with strong NL market position — active events spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Confirm if contact controls marketing/events decisions</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>German local phone numbers are a trust signal DE consumers demand</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>DE expansion by NL clients = active demand driver for Rinkel</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German consumers expect a local phone number before trusting a webshop. Rinkel's DE number feature is the answer. Berlin Expo audience = NL webshops entering DE who desperately need this. Perfect awareness play for their DE go-to-market.</div>
+    </div>
+  </div>
+
+  <!-- Rewize -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:30</div>
+      <div>
+        <div class="company-name">Rewize</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-oms" style="justify-self:end;">AI Inventory Intelligence</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-driven inventory optimization platform for e-commerce retailers. Provides demand forecasting, automated replenishment advice, and margin analysis. Helps webshops reduce overstock, avoid stockouts, and improve cash flow efficiency. Integrates with existing ERP and WMS systems. Also appears in NG Day 2 schedule — active at the event.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">ML-based demand prediction tailored for seasonal e-commerce patterns. Financial lens on inventory — not just operational but profit-impact focused. Automated purchasing recommendations that reduce manual buyer workload. Fast implementation; no hardware required. Proven ROI metrics used in sales conversations.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>AI scale-up — growing ARR; selective but active events investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Identify commercial lead with events budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>German e-commerce brands also struggle with inventory complexity</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Appear on both days — active at WVD; likely receptive to expo talk</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Rewize meets you twice at WVD — they're clearly invested in the Benelux e-commerce scene. Berlin Expo expands their reach to DE retailers with the same inventory challenges. The pitch: "What works for NL webshops works for DE ones too — come find out."</div>
+    </div>
+  </div>
+
+  <!-- Adyen -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">17:00</div>
+      <div>
+        <div class="company-name">Adyen</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · Amsterdam, NL (Global)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-payments" style="justify-self:end;">Global Payments Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Global payments technology company founded in Amsterdam. End-to-end payments platform covering online, in-store, and mobile. Used by enterprise brands including Spotify, Uber, McDonald's, ASOS, Zalando. 2024 revenue €1.8B. Processes hundreds of billions in payments annually. Combines acquiring, payment processing, and financial management in one platform.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Single platform across all channels (unified commerce). Data advantage: sees patterns across thousands of merchants globally. Advanced fraud prevention with global network data. Embedded financial products (Adyen for Platforms). Dutch-born with deep European regulatory expertise. The only payments company that is also an acquirer, processor, and gateway in one.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>€1.8B revenue — major events and sponsorship budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Events contact may need mid-market team sign-off for expos</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE is core Adyen market — always expanding mid-market presence</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Permanent investment in DE — right sponsor for premium tier</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Adyen belongs at a premium tier. They're the global payment giant that started in Amsterdam — Berlin Expo is a homecoming of sorts. Their unified commerce story is highly relevant to growing DE brands. Pitch platinum sponsorship with keynote slot — this is the anchor partner conversation.</div>
+    </div>
+  </div>
+
+  <!-- Akeneo -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">17:30</div>
+      <div>
+        <div class="company-name">Akeneo</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">Booth — · Paris / Global</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-pim" style="justify-self:end;">Enterprise PIM</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Global enterprise PIM (Product Information Management) platform. Used by 500+ enterprise clients including Fossil, FabFitFun, Samsung, Fossil. Provides single source of truth for product data across all channels: e-commerce, marketplaces, print, in-store. Open-source community edition + SaaS enterprise edition. $460M+ raised from Summit Partners.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Market leader in enterprise PIM — most recognized brand globally. Open-source heritage = massive developer ecosystem and integrations. AI-powered product enrichment (Akeneo AI). Works at extreme scale: millions of SKUs, hundreds of channels, 100+ languages. Fully composable architecture for headless commerce strategies.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>$460M+ raised — enterprise marketing budget; active expo investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Regional marketing lead may need HQ approval for flagship expos</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE is the largest EU e-commerce market — always a target</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Enterprise expos are core to their GTM — pitch flagship sponsorship</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Akeneo's enterprise clients all need DE market reach. Berlin Expo's audience is exactly the digital commerce decision makers Akeneo targets for platform adoption. Pitch a keynote session on "product data as competitive advantage in DE" — turns into a lead-gen session.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- CG DAY 1                                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="cg-day1" class="section page-break">
+  <div class="section-header">
+    <span class="section-badge">CG Rep</span>
+    <h2 class="section-title">Day 1 Meetings</h2>
+    <span class="section-count">17 companies</span>
+  </div>
+
+  <!-- Katana PIM -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:00</div>
+      <div>
+        <div class="company-name">Katana PIM</div>
+        <div class="company-contact">Savannah Onderwater</div>
+        <div class="company-meta">Booth 248 · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-pim" style="justify-self:end;">PIM / Product Data</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">User-friendly PIM SaaS for mid-market brands, retailers and wholesalers. Centralises, enriches, validates and distributes product data across all channels. Open API, pre-built connectors, quick onboarding. Clients include SUITSUIT and Bata Industrials. Positioned as more affordable and faster to implement than enterprise solutions like Akeneo.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Sweet spot between basic CMS and complex enterprise PIM. Faster implementation than competitors, strong mid-market price-quality ratio. Dutch-market familiarity with Benelux client base. Built by e-commerce experts for e-commerce teams. Strong integrations with SAP, Exact, and major platforms.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Scale-up stage — budget exists, targeted events spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Savannah likely sales/partnerships — confirm decision authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>PIM essential for DE brands managing multi-channel catalogs</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>WVD presence signals international intent — assess DE roadmap</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German mid-market manufacturers and retailers are exactly their buyer profile. Berlin Expo is the ideal stage to reach DE brands outgrowing spreadsheets and needing a fast, practical PIM solution.</div>
+    </div>
+  </div>
+
+  <!-- CheapCargo -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:30</div>
+      <div>
+        <div class="company-name">CheapCargo</div>
+        <div class="company-contact">André Olde Hampsink (founder)</div>
+        <div class="company-meta">Booth 50 · Nijmegen, NL (PostNL subsidiary)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-shipping" style="justify-self:end;">Shipping Comparison</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch online shipping comparison and booking platform. 20+ carriers for packages, pallets and documents. Also offers webshop integration (DPD + DHL, from €4.75/parcel). Founded 2009, acquired by PostNL 2017. 12,000+ business clients. Dedicated webshop module automates label creation with no contracts or startup costs.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">PostNL backing = scale and credibility. Simple UX — book and pay online without contracts. André is the original founder still running it — highest decision authority. Dedicated webshop module integrating DPD and DHL. Starting from €4.75/parcel = extremely competitive. 12,000+ businesses already trust the platform.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>PostNL-backed — solid marketing budget available</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>André = founder; full decision authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot yellow"></div>Primarily NL-focused; DE cross-border is natural expansion</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>No explicit DE roadmap confirmed — create urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany is the #1 destination from Dutch webshops. Berlin Expo puts CheapCargo in front of NL/EU sellers looking for affordable cross-border shipping options. Low-effort, high-awareness play.</div>
+    </div>
+  </div>
+
+  <!-- Becom -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:00</div>
+      <div>
+        <div class="company-name">Becom</div>
+        <div class="company-contact">Célia Boon</div>
+        <div class="company-meta">Booth 3 · Brussels, Belgium (nonprofit)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-federation" style="justify-self:end;">E-commerce Federation</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Belgian e-commerce federation (founded 2005, formerly SafeShops/BeCommerce). Represents 64,000+ Belgian webshops. Operates Becom Trustmark, hosts events (Becom Summit, Awards), runs e-commerce barometer, publishes research. Belgian market reached €17.4B online in 2024. 2-10 employees, nonprofit, headquartered in Brussels.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Only institution-level representation of Belgian e-commerce. Voice of the sector in policy. Operates the most recognised Belgian e-commerce trust label. 64,000 webshop members = direct reach to the entire Belgian e-commerce community. Media partner opportunities rare — they don't do many partnerships.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Nonprofit — limited direct spend; partnership/barter model likely</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Célia likely senior staff — director or partnerships lead</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Belgian brands want German market access; expo is direct value</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Annual calendar-driven — lock in for 2026 now</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Becom is a media partner and community bridge, not just an exhibitor prospect. A co-promotion deal reaches 64,000 Belgian webshops. Pitch a media partnership or co-branded presence — not a standard booth. This is a multiplier relationship.</div>
+    </div>
+  </div>
+
+  <!-- inQdo -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:30</div>
+      <div>
+        <div class="company-name">inQdo</div>
+        <div class="company-contact">Frans Doldersum</div>
+        <div class="company-meta">Booth 136 · Nieuwegein, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-cloud" style="justify-self:end;">Cloud / Integration</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch AWS Advanced Consulting Partner and integration specialist. Founded 2010. Two divisions: inQdo Cloud (AWS migrations, architecture, optimization) and inQdo Integration (middleware, app integrations via IBM webMethods/Software AG). Clients: Taxmarc, Salacia Solutions, PostNL. AWS + IBM certified. Used by logistics, retail, manufacturing sectors.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">One of few Dutch companies with both deep AWS cloud AND enterprise integration (webMethods) expertise. End-to-end: design, build, run. ISO-aligned security. Strong manufacturing, retail and logistics vertical focus. AWS Advanced Partner + IBM webMethods specialist = rare combination in NL market.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Established consultancy — partner marketing funds from AWS/IBM</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Frans likely business dev or sales — confirm budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot yellow"></div>E-commerce integrations growing but not their primary pitch</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Enterprise sales cycle — plant seed for multi-year relationship</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">DE mid-market manufacturers and e-commerce businesses digitizing their supply chain need exactly what inQdo builds. Berlin Expo gives them a lead-gen stage in a market where AWS cloud adoption is accelerating.</div>
+    </div>
+  </div>
+
+  <!-- Cargoplot -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:00</div>
+      <div>
+        <div class="company-name">Cargoplot</div>
+        <div class="company-contact">Katharina Choynowski</div>
+        <div class="company-meta">Booth 930 · Amsterdam, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-freight" style="justify-self:end;">Freight / Logistics Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-powered freight comparison and management platform for e-commerce importers. Founded 2020. Covers Asia → Benelux and Germany sea/air freight. Full dashboard: quotes, booking, real-time container tracking, document management, dedicated ops specialist per client. €3.84M Series A (Nov 2024). Called "Skyscanner for freight."</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Radical transparency — shows margin to clients. Dedicated human ops manager per account. Targets e-commerce brands importing from Asia — underserved niche. Unlike generic freight platforms, built specifically for fast-growing webshops. Real-time tracking across all carriers in one dashboard. Risk-based pricing with no hidden fees.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Series A funded (Nov 2024) — active growth/marketing budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Katharina likely sales/partnerships — confirm decision level</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE explicitly listed as target market on their website</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Post Series A = active expansion mode — perfect timing</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Cargoplot explicitly targets Benelux and Germany. Berlin Expo is their fastest route to DE e-commerce importers who struggle with opaque freight costs. Highly relevant, well-funded prospect — aim for a featured session on import logistics.</div>
+    </div>
+  </div>
+
+  <!-- TAGGRS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:30</div>
+      <div>
+        <div class="company-name">TAGGRS</div>
+        <div class="company-contact">Ate Keurentjes</div>
+        <div class="company-meta">Booth B02 · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-tracking" style="justify-self:end;">Server-Side Tracking</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch server-side GTM tracking hosting platform. Enables GDPR-compliant first-party data collection, bypassing ad blockers and browser restrictions (ITP). Claims up to 30% more conversions and data. Integrates with GA4, Google Ads, Meta, Shopify, WooCommerce, Klaviyo. Free plan up to 10K requests. ISO-certified infrastructure. Own EU servers.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Most affordable server-side tracking vs Google Cloud (from €120/mo). Ready-made templates = no dev needed. Dutch-owned servers in EU. Developed for and by marketers. Strong community of Dutch e-commerce agencies already using it. ISO-certified. Profit tracking module shows real ROAS — not just ad platform metrics.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Scale-up — growing but lean; propose affordable package</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Ate likely founder or senior sales — verify budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Third-party cookie deprecation is universal; DE market same problem</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Privacy regulation pressure = urgency now across all EU markets</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Every German webshop losing 10-30% of ad data to cookie restrictions is a TAGGRS prospect. Berlin Expo gives them direct access to DE marketers and e-commerce teams desperate to fix their tracking. Pitch a "fix your tracking" session.</div>
+    </div>
+  </div>
+
+  <!-- Online Supporter -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:00</div>
+      <div>
+        <div class="company-name">Online Supporter B.V.</div>
+        <div class="company-contact">Jean-Paul Lankhorst</div>
+        <div class="company-meta">Booth TBC · Twello, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-agency" style="justify-self:end;">E-commerce Dev Agency</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch e-commerce platform developer and digital transformation agency. 20+ years, 400+ customers, 85,950 users. Builds webshops, dealer portals, e-ticketing, e-learning platforms, OMS. Integrates with Dynamics 365, SAP, Exact, Unit4. Clients include Mojo Concerts, Grolleman Coldstores, RAVO Fayat Group. Hosts on own servers. Twello, NL.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Covers the full online supply chain from factory to end consumer. Deep ERP integration across multiple systems. Not just build — also hosts and operates. Long-term relationships (20+ years with some clients). Specializes in complex B2B/industrial portals that most agencies won't touch. Own server infrastructure = full control and reliability.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>SME agency — modest events budget; ROI pitch needed</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Jean-Paul likely senior/owner — confirm decision authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot yellow"></div>Primarily NL-focused; DE market expansion less evident</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Long sales cycles; plant seed now for future pipeline</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Their specialty in factory-to-consumer B2B portals is highly relevant for German manufacturing sector clients. Berlin Expo gives them visibility with DE industrial e-commerce decision makers who are exactly their target.</div>
+    </div>
+  </div>
+
+  <!-- KoneX / Innovation Kite -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:30</div>
+      <div>
+        <div class="company-name">KoneX / Innovation Kite</div>
+        <div class="company-contact">Edgar Kwiet (CEO)</div>
+        <div class="company-meta">Booth 917 · Amsterdam, NL (+ Germany office)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-ipaas" style="justify-self:end;">Integration iPaaS</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Integration Platform as a Service (iPaaS) for e-commerce systems. KoneX: plug-and-play connections between webshops, marketplaces, ERP, fulfilment and logistics. 350+ companies connected. Recently relaunched as standalone brand unit within Innovation Kite (Nov 2025). ChannelAdvisor preferred integration partner. NL + Germany expansion explicitly announced.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">"Intelligent switchboard" between all e-commerce systems. No IT projects — plug-and-play. SOC-compliant, always-updated connections (never breaks when platforms update). Edgar (CEO) is also the DPO — shows founder-level commitment. Already has a Germany office. ChannelAdvisor preferred partner status = market validation.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Established company with dedicated expansion budget for DE</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Edgar = CEO — highest authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE explicitly listed as expansion target in recent press release</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>New brand launch (Nov 2025) = active market entry phase</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">KoneX explicitly announced Germany expansion in their November 2025 brand relaunch. Berlin Expo is the perfect launchpad — reaching both DE webshops and fulfilment companies who need their iPaaS. Pitch as the German market launch event.</div>
+    </div>
+  </div>
+
+  <!-- ChannelDock -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:00</div>
+      <div>
+        <div class="company-name">ChannelDock</div>
+        <div class="company-contact">Bogdan Chiran</div>
+        <div class="company-meta">Booth 260 · Amsterdam, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-oms" style="justify-self:end;">OMS / Multi-channel</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">All-in-one inventory and order management for multi-channel sellers and fulfilment centres. 150+ sales channel integrations (Bol.com, Amazon, Shopify, etc.). WMS, PIM (AI-powered), pick & pack, repricing, shipping rules. Free WMS for up to 500 orders/month. Active DE expansion guide published on their website. Partners with Staxxer and FiveX for NL→DE GTM programme.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Already published a 6-step guide for NL webshops expanding to Germany. Partnerships with Staxxer (VAT) and FiveX (ads) for a full Germany GTM programme. Free tier removes price barrier to adoption. AI-powered PIM included. Multi-language including German. Free tier = no switching cost for new users.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Scale-up — growing, selective event spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Bogdan exhibiting this year — likely founder or senior BD</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Already actively targeting German market — explicit GTM programme</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>DE expansion is underway now — high urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">ChannelDock has already built a Germany GTM programme. Berlin Expo is the natural next step in their DE strategy — giving them a platform to reach exactly the audience their guide is written for. Position them as DE market launch partner.</div>
+    </div>
+  </div>
+
+  <!-- Dalton AI -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:30</div>
+      <div>
+        <div class="company-name">Dalton AI</div>
+        <div class="company-contact">Thijs Claerhout</div>
+        <div class="company-meta">Booth 240 · Ghent, Belgium</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-cro" style="justify-self:end;">AI CRO / Optimization</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Belgian AI CRO platform. Founded 2024. Automatically analyses websites, generates A/B test variants, routes traffic to winners — no developers needed. Results in 2-4 weeks vs 3+ months traditional. Requires only 3-5K monthly sessions (vs 100K+ for traditional tools). €1M pre-seed raised Sep 2025. Clients: Sunday, Dexxter, Aikido. Based at Wintercircus Ghent.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Multi-armed bandit optimization vs classic A/B. AI generates on-brand variants, human approves. 100+ variants simultaneously. One customer achieved 40% conversion uplift in weeks. Founded by Belgian swimming champion/Cornell engineer and award-winning AI magician. Only requires 3-5K monthly sessions — accessible to SMEs. 99% automated, 1% human approval.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Pre-seed stage (€1M) — lean budget; targeted event spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Thijs likely co-founder or early team — verify authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Every DE e-commerce brand spending on ads needs better conversion</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Post-funding growth sprint — right window to sign sponsorship</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German e-commerce brands spending heavily on ads but converting poorly are Dalton's perfect customer. Berlin Expo is their entry into the DE market, where CRO tooling adoption is growing fast. Pitch a live demo — results speak louder than slides.</div>
+    </div>
+  </div>
+
+  <!-- Icepack Factory -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:00</div>
+      <div>
+        <div class="company-name">Icepack Factory</div>
+        <div class="company-contact">Valentijn Peek</div>
+        <div class="company-meta">Booth B14 · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-coldchain" style="justify-self:end;">Cold Chain Packaging</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch producer and supplier of professional cooling packaging for temperature-sensitive B2B transport. Products: icepacks, gel packs, cooling elements, EPS boxes, insulation bags, Paper Cooler sustainable packaging. Serves food, pharma, e-commerce, logistics sectors. Custom sizes + logo printing. Short lead times, EU delivery. Direct manufacturer.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Direct manufacturer = best pricing (no middleman). Custom logo packaging for branded cold-chain shipments. Sustainable Paper Cooler range. Serves e-commerce specifically (meal boxes, fish, flowers, meat). Niche product with growing demand as fresh/chilled e-commerce expands. Pallet-scale volume pricing for high-volume e-commerce operations.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>SME producer — modest events budget; ROI case needed</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Valentijn likely owner or sales director — verify</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Cold-chain e-commerce is growing in DE (meal kits, fresh food)</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>No confirmed DE push yet — opportunity to plant the idea</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany's fresh food and meal kit e-commerce is booming. Berlin Expo is full of DE food and pharma brands who need cold-chain packaging. Niche but perfect vertical fit for an expo audience that cares about last-mile quality.</div>
+    </div>
+  </div>
+
+  <!-- E-Freight Forwarding -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:30</div>
+      <div>
+        <div class="company-name">E-Freight Forwarding</div>
+        <div class="company-contact">Jason de Wit</div>
+        <div class="company-meta">Booth 75 · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-freight" style="justify-self:end;">Freight Forwarding</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Young Dutch freight forwarding company founded January 2021. 15+ employees. Specialises in international air, sea and road freight for e-commerce. Real-time tracking, full customs clearance, personalised service. Focuses on sustainable and innovative logistics solutions for growth-stage e-commerce businesses. Fast growth from 0 to 15+ staff in 4 years.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Built from scratch for e-commerce — not a legacy freight forwarder retrofitting their offering. Personal approach: every client gets direct contact. Flexibility and speed that traditional freight companies can't match. Sustainability focus differentiates from traditional forwarders. Lean team means faster decision-making and communication.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot red"></div>Young company (2021) — lean budget; explore small packages</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Jason likely founder or senior BD — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>E-commerce cross-border freight to DE is their core service</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Growth-stage company — timing depends on their sales pipeline</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German market is a natural shipping destination for NL e-commerce clients. Berlin Expo puts E-Freight Forwarding in front of DE brands needing a personal, e-commerce-native freight partner — their ideal customer. Offer a starter package at accessible price.</div>
+    </div>
+  </div>
+
+  <!-- Alistar -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:00</div>
+      <div>
+        <div class="company-name">Alistar</div>
+        <div class="company-contact">Cedric Collet</div>
+        <div class="company-meta">Booth 306 · NL / Belgium / France / Spain</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-b2b" style="justify-self:end;">B2B Digital Commerce</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">European full-service technology partner for B2B e-commerce and digital transformation. 700+ employees, €125M revenue. Formerly ESC Groep, rebranded as Alistar. Specialises in complex B2B(2C) flows: custom pricing, self-service portals, order-to-cash automation. Tech stack: Sana Commerce, Microsoft Dynamics 365, SAP. Active in NL, BE, FR, ES, PT, Argentina.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Scale and breadth unusual for B2B e-commerce specialists — 700 people, €125M revenue. Multiple subsidiaries (ESC, Advisie, Logic Vision, Net IT, GMI Group, SDP Retail, Goodzo, Ensior). Active in 6 countries. Strong Microsoft Gold Partner. AI-driven search, product recommendations, content automation. B2B e-commerce at enterprise scale.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>€125M revenue company — substantial events/marketing budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Cedric likely BD or sales — confirm if he controls event spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>B2B digital transformation is huge in DE manufacturing sector</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active multi-country expansion — DE is logical next market</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German manufacturing and wholesale are the world's biggest B2B e-commerce opportunity. Alistar's entire offering is built for exactly this. Berlin Expo gives them enterprise-level DE visibility at the right event. Target premium or platinum tier.</div>
+    </div>
+  </div>
+
+  <!-- Alma -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:30</div>
+      <div>
+        <div class="company-name">Alma</div>
+        <div class="company-contact">Elsa Ruiz <span class="confirmed-badge no">Not yet confirmed</span></div>
+        <div class="company-meta">Booth TBC · Paris, France (EU-wide)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-bnpl" style="justify-self:end;">BNPL / Payments</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">French BNPL leader. Founded 2018. 21,800+ merchants in 10 EU countries. Pay in 2/3/4 instalments or pay later. No hidden fees, no late payment charges. Merchant paid upfront — guaranteed. €210M Series C (2022, incl. Tencent). 9M+ consumers served. Available in NL, BE, FR, IT, ES, LU. French Tech 120 member. Adyen preferred BNPL partner.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Responsible BNPL — never charges consumer late fees. Strong omnichannel: online + in-store terminals. Branded consumer app. Available on Adyen, Stripe, Mollie = easy integration. Tencent-backed = significant scale and deep pockets. French market leader expanding to all EU countries. 4.8/5 Trustpilot rating from consumers.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>€210M Series C — large marketing and events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Elsa likely sales/partnerships — may need HQ sign-off for expo</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Germany is a key expansion target for BNPL in EU</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active EU expansion — Germany is next after core FR market</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German consumers are warming to BNPL but the market is less saturated than NL. Berlin Expo lets Alma reach DE merchants wanting to add instalments at checkout — their exact acquisition channel. Position as the responsible alternative to Klarna.</div>
+    </div>
+  </div>
+
+  <!-- Billink -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">17:00</div>
+      <div>
+        <div class="company-name">Billink</div>
+        <div class="company-contact">No confirmed contact</div>
+        <div class="company-meta">Booth TBC · Gouda, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-bnpl" style="justify-self:end;">BNPL / Payments</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch BNPL provider founded 2012. 3M+ consumers, 3,000+ webshops. "Pay after delivery" — receive first, pay within 14 days. No late fees. Billink app for consumer management. €29.5M raised from Varengold Bank (2024) specifically to enter German market and scale into NL top 50 webshops. 20% of Dutch Chamber of Commerce companies have used it.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">The only major NL-native BNPL with explicit German market entry funding (€29.5M raised for this). "Pay after delivery" philosophy mirrors offline trust — highly differentiated vs Klarna/Riverty. 3M+ existing NL users = proven track record. Consumer-centric app makes repayment easy. 12-year history in NL = established trust signal.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>€29.5M recently raised specifically for DE market entry</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — find right person on floor</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE market entry is literally what the funding is for</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Highest urgency — funding earmarked, expansion is live</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Billink raised €29.5M specifically to enter Germany. Berlin Expo is the ideal launchpad — put them in front of DE webshops and consumers right as they execute their German market entry. Pitch premium partnership or co-present their DE launch.</div>
+    </div>
+  </div>
+
+  <!-- Strix -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge spontaneous">SPONTANEOUS</div>
+      <div>
+        <div class="company-name">Strix Group</div>
+        <div class="company-contact">No confirmed contact</div>
+        <div class="company-meta">Utrecht / Den Bosch NL + Frankfurt DE + Krakow PL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-agency" style="justify-self:end;">Dev Agency / Shopware+</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">European digital commerce agency. 300+ specialists across NL, Germany and Poland. Shopware Platinum, Shopify Plus and Magento/Adobe Commerce partner. Clients: Castorama, Decathlon, Brita, Nestlé, Brunotti, Jollein. PE-backed by DELTA Equity Partners (buy-and-build strategy). Recently acquired Sition (NL) and Eshop Guide (German Shopify Premier agency). Computable100 rank #37.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Already has Frankfurt office and acquired a German Shopify agency — serious DE commitment. Rare combination of NL, Polish and German presence in one agency group. Top Emerce100 rated. Pushing "Agentic Commerce" standards alongside Shopware globally. PE-backed = war chest for further acquisitions. #37 strongest ICT company in NL.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>PE-backed with buy-and-build mandate — substantial events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact — find Director Enterprise Sales DE on floor</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Frankfurt office + German agency acquisition = DE is priority</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active DE expansion with PE backing — high urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Strix already has a Frankfurt office and just acquired a German Shopify agency. Berlin Expo is the flagship event for their DE market leadership ambitions. Aim for a keynote or top-tier sponsorship — this is an anchor partner conversation.</div>
+    </div>
+  </div>
+
+  <!-- CleverReach -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge spontaneous">SPONTANEOUS</div>
+      <div>
+        <div class="company-name">CleverReach</div>
+        <div class="company-contact">Sarah Kegeler</div>
+        <div class="company-meta">Oldenburg, Germany</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-email" style="justify-self:end;">Email Marketing</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">German email marketing platform founded 2007. 400,000+ customers in 170 countries. GDPR-compliant, data stored in Germany/EU. Drag-and-drop editor, THEA automation (abandoned cart, birthday triggers), A/B testing. Free plan up to 250 recipients/1,000 mails/mo. Clients: Spotify, BMW, DHL, Levi's, REWE. CSA-certified. Top deliverability: 90%+ inbox rate.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">German-made email marketing = strongest GDPR credentials. One of top deliverability scores in independent tests. Strong Shopware and Shopify integrations. Agency partner programme with commissions. 400K+ customers across 170 countries. Free plan makes it accessible for small webshops. Servers in Germany = maximum data protection story for DE clients.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>400K+ customers, established company — solid events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Sarah likely sales/partnerships — confirm budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>E-commerce is CleverReach's #1 vertical — Berlin is home turf</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>German company at a Berlin expo = obvious fit; book now</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">CleverReach is a German company — Berlin Expo is literally their home market event. They serve e-commerce as their top vertical. Pitch a headline or category sponsorship as the e-commerce email marketing partner. This should be a quick "yes."</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- CG DAY 2                                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="cg-day2" class="section page-break">
+  <div class="section-header">
+    <span class="section-badge">CG Rep</span>
+    <h2 class="section-title">Day 2 Meetings</h2>
+    <span class="section-count">17 companies</span>
+  </div>
+
+  <!-- Diract IT -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:00</div>
+      <div>
+        <div class="company-name">Diract IT</div>
+        <div class="company-contact">Glenn Zwanenburg <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 216 · Almere, NL · Founded 2007 · 50+ employees · $11M revenue</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-wms" style="justify-self:end;">WMS Software</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch WMS software company. Ceyenne WMS automates and optimises warehouses and distribution centres for B2C, B2B, 3PL and e-commerce. 60+ warehouses already optimised. Clients: logistics services, e-commerce, fulfilment, omnichannel retail, wholesale. Founded 2007, Almere. 50+ employees. Explicitly planning DE/AT expansion — sales activities starting in Germany and Austria.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">15-minute onboarding per warehouse worker — extremely fast learning curve. Flexible and highly configurable for logistics managers. Specific e-commerce features: pick/pack optimisation, multi-channel routing, returns management. Active in Germany/Austria expansion already. Revenue ~$11M = established player, not a startup. Direct carrier integrations built in.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>$11M revenue — solid budget for targeted DE market investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Glenn likely senior commercial/BD — strong authority expected</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE/AT expansion explicitly announced — Berlin is their target market</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Sales activities in DE/AT starting now — highest urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Diract explicitly states they're starting DE/AT sales activities. Berlin Expo IS the DE e-commerce event — this is a perfect entry point for them to meet DE warehouse operators, 3PL companies and e-commerce brands who need WMS. Lock them in before competitors do.</div>
+    </div>
+  </div>
+
+  <!-- Aera Payment -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:30</div>
+      <div>
+        <div class="company-name">Aera Payment &amp; Identification</div>
+        <div class="company-contact">Leif Anthony Worm <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 924 · Norway (EU expansion via Benelux)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-payments" style="justify-self:end;">Payments / ID Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Norwegian merchant-owned fintech founded 2016. Unified payment + identification platform. Backed by NorgesGruppen, Coop Norway, Colruyt Group. Acquired Belgian Digiteal and Danish Swiipe. Processes 1/3 of all card transactions in Norway. Expanding across Benelux and Europe. Unified Commerce Platform: acquiring, settlement, terminal management, loyalty, digital wallets, identity.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Merchant-owned = no conflict of interest with merchants (unlike bank-owned PSPs). Combines payment + customer identification in one platform. Acquired Belgian Digiteal (payment automation) + Danish Swiipe (e-commerce conversion). Backed by Europe's largest grocery retailers. PCI certified. Colruyt/NorgesGruppen = instant enterprise credibility.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Backed by major European grocery retailers — well-funded</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Leif Anthony likely partnerships/BD — confirm decision authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Belgium office + Benelux expansion = DE is logical next step</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active European expansion phase post-acquisitions — strong urgency</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Aera is on an active European expansion journey post-acquisitions. Berlin Expo gives them direct access to DE and Benelux e-commerce merchants they need for their Unified Commerce Platform growth. The "merchant-owned" story resonates strongly in the DE SME market.</div>
+    </div>
+  </div>
+
+  <!-- Riverty -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:00</div>
+      <div>
+        <div class="company-name">Riverty</div>
+        <div class="company-contact">Lena Unterberg <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">No booth · Germany (formerly AfterPay, Bertelsmann-backed)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-bnpl" style="justify-self:end;">BNPL Market Leader</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Formerly AfterPay. Bertelsmann-backed BNPL and receivables management. 4,000+ employees, 26M customers, 80M+ payments. Market leader in DE, AT, CH, Nordics, NL, BE. Offers: 14-day invoice, instalments, direct debit, Pay-in-3. Consumer Riverty app. Partners with Mollie, Adyen, Buckaroo, MultiSafepay. Focusing on fewer, more targeted events.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Dominant in Germany — the most-trusted BNPL in DE market. Backed by Bertelsmann = financial stability and scale. Merchant brand-first approach: consumers see merchant's brand, not Riverty. Extensive PSP network for easy activation. Industry-low dispute chargeback rates through automated management. Also offers debt collection services — unique holistic offering.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Bertelsmann-backed — major events budget available</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Lena confirmed meeting — assess her budget authority level</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Already dominant in DE — Berlin Expo cements leadership position</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Note: Lena said reducing events focus — pitch small, targeted format</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Lena flagged they're cutting events — so pitch small and targeted. Berlin Expo's focused e-commerce audience is exactly the "direct reach to visitors" they're looking for. Position as the highest-ROI, most targeted DE e-commerce event available. Offer exclusive BNPL category sponsorship so they own the payment conversation.</div>
+    </div>
+  </div>
+
+  <!-- Factor Blue -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:00</div>
+      <div>
+        <div class="company-name">Factor Blue</div>
+        <div class="company-contact">Jesper van den Bogaard (founder/CEO) <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 106 · Nijmegen, NL + Serbia</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-agency" style="justify-self:end;">Magento Agency</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Specialized Magento/Adobe Commerce agency founded 2010. 25+ specialists across NL (Nijmegen) and Serbia. B2B and B2C e-commerce builds, ERP integrations (SAP, Exact, Dynamics), data engineering, nearshore dev model. Adobe Solution Partner. Clients across BE, FR, NL, SE, UK, US. CEO Jesper van den Bogaard is founder and full decision authority.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Nearshore NL+Serbia model = enterprise quality at competitive pricing. 15+ years Magento expertise — rare depth. Strong B2B Magento focus for wholesalers and manufacturers. Full data engineering team (integrations, middleware, APIs). Transparent communication style is differentiator per client reviews. Certified Alumio Spaces partner for integrations.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Agency with nearshore model — events budget depends on BD pipeline</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Jesper = founder/CEO — full authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE Magento market is large and underserved by specialist agencies</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Actively serving international clients — assess DE lead interest</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">DE mid-market brands running Magento are actively seeking agency partners. Factor Blue's nearshore model offers high quality at competitive rates vs German agencies. Berlin Expo is their ideal lead gen event — they speak directly to the CFO's cost concern and the CTO's quality demand simultaneously.</div>
+    </div>
+  </div>
+
+  <!-- Distrilink -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:30</div>
+      <div>
+        <div class="company-name">Distrilink</div>
+        <div class="company-contact">Steven Van Den Ouweland <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 265 · Antwerp, Belgium · Founded 2019</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketplace" style="justify-self:end;">Marketplace Agency</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Belgian e-commerce marketplace agency (Antwerp). Founded 2019 by Steven (former Ecover Sales Director). Full-service: marketplace management (Amazon, Bol, Zalando, Decathlon), own warehouse, logistics, advertising, customer service. Own "Distrilink Acceleration Platform" for data/stock management. Commission-based model — no financial risk for clients. 20+ years retail experience.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Own warehouse = full logistics control (rare for marketplace agencies). Commission-based = skin in the game, aligned with client success. Started from a real pain point: Steven couldn't find anyone to help Ecover launch on EU marketplaces. End-to-end solution: from content to logistics to customer service. Amazon.de + Kaufland.de coverage for DE market.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Commission model — variable revenue; events spend depends on pipeline</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Steven = co-founder — full decision authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Amazon.de and Kaufland.de are core channels — DE is their market</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Actively growing — right time to pitch Berlin Expo lead gen value</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Distrilink's business model depends on finding brand owners who want DE marketplace success. Berlin Expo is full of exactly these brands. One new brand client from the expo could pay for the booth many times over. Commission model means ROI story is easy to make.</div>
+    </div>
+  </div>
+
+  <!-- Allegro -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:00</div>
+      <div>
+        <div class="company-name">Allegro</div>
+        <div class="company-contact">Joanna Puślednik <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">No booth · Poland (Warsaw Stock Exchange listed)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketplace" style="justify-self:end;">Polish Marketplace</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Poland's dominant marketplace. Founded 1999. 21M+ active buyers. €13.6B GMV (2023). 160,000+ merchants. Expanded to Czech Republic (2023), Slovakia (2024), Hungary (Oct 2024). 4.2M international customers. Allegro Smart loyalty programme (5M+ members). Allegro Pay BNPL, One Fulfillment logistics. 8,000+ employees. Warsaw Stock Exchange IPO 2020.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">#1 marketplace in Central & Eastern Europe — 45-50% of Polish e-commerce market share. 23rd globally. Loyalty programme rivals Amazon Prime. Own logistics (One Fulfillment, One Box, One Courier). Own BNPL (Allegro Pay). Full ecosystem play. Expanding to Germany is speculated as a future step — Berlin Expo is where that conversation can happen.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Listed company with €2.6B revenue — major events and BD budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Joanna likely partnerships/BD — confirm if she controls events spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE brands want access to 21M+ CEE buyers on Allegro</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Annual marketing calendar — lock into Berlin Expo 2026 plan early</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Berlin Expo is full of brands who want to expand into CEE markets — exactly the sellers Allegro needs on their platform. Pitch as the "CEE expansion" platform partner. A session on "Sell to 21M buyers in Poland and CEE" would drive immediate merchant sign-ups.</div>
+    </div>
+  </div>
+
+  <!-- e-tailize -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:30</div>
+      <div>
+        <div class="company-name">e-tailize</div>
+        <div class="company-contact">Leon Bosman <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 2 (prominent spot) · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-oms" style="justify-self:end;">Multi-channel OMS / PIM</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch multi-channel OMS with 100+ marketplace integrations (Bol, Amazon, Zalando, etc.). Modules: Channelise (centralised product/stock/orders), Analyse (marketplace analytics), Advertise (campaign management). Built-in PIM. Revenue-based pricing (scales with turnover) = aligned with client success. Prominent Booth 2 = major WVD exhibitor.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Revenue-based pricing model — they grow only when clients grow (no large upfront cost). 100+ integrations across EU marketplaces. All-in-one: OMS + analytics + PIM + advertising in one platform. Philosophy born from marketplace manager experience — built by practitioners. 30 top NL marketplaces guide published = content leadership. Amazon.de integration well-established.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Booth 2 = major investment at WVD — solid events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Leon likely founder or senior commercial — strong authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE marketplaces (Amazon.de, Kaufland) are core to their integrations</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Major WVD presence signals active expansion investment</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">e-tailize helps NL and EU sellers manage German marketplaces. Their DE-ready integrations are exactly what Berlin Expo attendees need. A prominent booth puts them in front of hundreds of potential customers who are actively trying to sell on Amazon.de and Kaufland.</div>
+    </div>
+  </div>
+
+  <!-- Ecomwise -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:00</div>
+      <div>
+        <div class="company-name">Ecomwise</div>
+        <div class="company-contact">Dennis Hornung <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 241 · Utrecht, NL + Bitola, Macedonia</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-agency" style="justify-self:end;">B2B E-commerce Agency</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch B2B e-commerce agency specialising in Magento and Shopware. Founded 2013. 14 e-commerce professionals across Utrecht (NL) + Bitola (Macedonia). Focuses on wholesalers, manufacturers and brands. Services: B2B webshops, ERP integrations (Dynamics 365, Exact), PIM implementation, B2B Blocks proprietary solution. Also Shopware partner with 5 published extensions.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Pure B2B e-commerce focus — not a generalist agency. Proprietary "B2B Blocks" solution for Magento/Shopware with ERP integration. Deep Dynamics 365 Business Central integration expertise. Macedonia office = nearshore cost efficiency. Shopware extension developer (5 extensions in Shopware store). 12+ years in B2B e-commerce = genuine market understanding.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>SME agency — selective events spend; ROI pitch important</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Dennis likely founder or managing director — verify authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE B2B e-commerce is large and growing — perfect vertical fit</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess if they have DE client interest or active pipeline</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German manufacturing SMEs are digitizing their B2B sales processes — exactly Ecomwise's specialty. Berlin Expo puts them in front of DE wholesalers and manufacturers who need a B2B Magento/Shopware partner. A niche pitch that resonates strongly with the right audience segment.</div>
+    </div>
+  </div>
+
+  <!-- Bol -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:30</div>
+      <div>
+        <div class="company-name">Bol.com</div>
+        <div class="company-contact">Patricia Lay <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 296 · Netherlands (Ahold Delhaize subsidiary)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketplace" style="justify-self:end;">NL/BE Marketplace #1</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Netherlands and Belgium's #1 e-commerce marketplace (Ahold Delhaize). 11M+ active customers. €1.69B net sales NL (2024). 50,000+ third-party sellers. Product categories: everything from electronics and books to garden and baby. Leveraged fulfilment (LvB) service. Select loyalty subscription. Patricia Lay = likely partnerships or seller services.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Undisputed #1 in NL and BE with 11M+ loyal customers — no competitor comes close domestically. Trusted brand with 25 years of history. Own logistics and fulfilment (LvB). iDEAL-native = seamless Dutch payment experience. Backed by Ahold Delhaize = supermarket footprint + financial stability. 25% of all Dutch online spending happens here.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Ahold Delhaize subsidiary — major events and partnerships budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Patricia likely partnerships lead — confirm events decision authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Reaching German brands who want to sell on Bol is core BD</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Always investing in seller acquisition — Berlin Expo is perfect channel</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Bol wants DE brands to sell on their platform — Berlin Expo is full of exactly these brands. Position Bol as the "fastest way to reach 11M Dutch and Belgian consumers" for German exporters. A Bol-hosted session on "Selling on Bol from Germany" would fill instantly.</div>
+    </div>
+  </div>
+
+  <!-- Sendcloud -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:00</div>
+      <div>
+        <div class="company-name">Sendcloud</div>
+        <div class="company-contact">Jinte Burger <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 296 · Eindhoven, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-shipping" style="justify-self:end;">Shipping Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Leading European shipping platform for webshops. Connects 25,000+ e-commerce businesses to 80+ carriers. Automated label generation, multi-carrier routing, customer tracking emails, returns portal. Integrates with Shopify, WooCommerce, Magento, Bol, Amazon. Raised €160M+ series C (2021). Active in NL, DE, BE, FR, IT, ES, UK. Eindhoven-based.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">80+ carrier integrations = largest carrier network in EU. Branded tracking pages improve post-purchase experience. Returns portal reduces CS burden. API-first = easy integration with any stack. Already deeply embedded in DE market (DHL, DPD, Hermes, GLS). Revenue: €100M+ range. Customer-friendly pricing: pay per shipment, no monthly fees at lower volumes.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>€160M+ raised — major events and marketing investment capacity</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Jinte likely BD/partnerships — confirm events budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Already in DE — Berlin Expo deepens market penetration</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Note: Jinte said assess until June, advised to reserve spot now</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Sendcloud is already in Germany but needs more DE market share. Berlin Expo is the highest-quality audience of DE and Benelux webshops — exactly their customer. Reserve their spot now (Jinte advised this) and confirm in June before it's too late.</div>
+    </div>
+  </div>
+
+  <!-- Pixyle AI -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:30</div>
+      <div>
+        <div class="company-name">Pixyle AI</div>
+        <div class="company-contact">Ivana Sazdovska <span class="confirmed-badge no">Appointment sent</span></div>
+        <div class="company-meta">No booth · EU (visual search AI)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-search" style="justify-self:end;">Visual AI Search</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Visual AI search and product tagging platform for e-commerce. Enables image-based product search: shoppers upload a photo and find similar items instantly. Also provides automated product tagging (attributes, colours, styles) to improve search relevance. Primarily focused on fashion, apparel and home decor verticals. Deep learning-powered visual recognition engine.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Specialist in fashion/apparel visual AI — not a generic image search tool. Automated product attribute tagging reduces manual data entry. Works with existing catalogue without rebuild. Visual search drives 20-30% higher conversion when shoppers use it. Can tag thousands of products automatically. Plugs into existing search layer or e-commerce platform.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>AI startup — lean budget; package pitch at accessible entry point</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Ivana likely founder or commercial lead — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE fashion e-commerce (Zalando, About You ecosystem) is ideal vertical</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Early stage — explore interest and budget capacity carefully</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany is Europe's fashion e-commerce capital (Zalando, About You, Otto Fashion). Pixyle AI's visual search is a perfect fit for the DE fashion tech audience at Berlin Expo. Offer a starter package or speaking slot on "visual commerce" — a hot topic in the sector.</div>
+    </div>
+  </div>
+
+  <!-- Copernica -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:00</div>
+      <div>
+        <div class="company-name">Copernica</div>
+        <div class="company-contact">Chloe van der Woude <span class="confirmed-badge no">Appointment sent</span></div>
+        <div class="company-meta">No booth · Amsterdam, NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketing" style="justify-self:end;">Marketing Automation</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch email and marketing automation platform. Founded 2004. Used by 10,000+ companies including major NL retailers. Multi-channel: email, SMS, push, print. Advanced segmentation, customer profiles (copernica database), drip campaigns, transactional email. GDPR-compliant, EU data storage. Also offers APIs for developers. Freemium model available.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Deep database architecture — true customer intelligence beyond basic segmentation. 20+ years in NL market = established brand trust. Own email infrastructure = high deliverability. Multi-channel (email + SMS + print) in one platform. Developer-friendly APIs. Proven e-commerce automation (abandoned cart, post-purchase flows). EU-first data handling.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>10,000+ clients over 20 years — solid events investment capacity</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Chloe likely BD or partnerships — confirm authority level</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE e-commerce is growing fast; email automation adoption lags NL</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess their current DE market activity and client base</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German e-commerce companies are underutilising marketing automation versus NL counterparts. Copernica's 20 years of NL best practices translate directly to the DE market. Berlin Expo is their bridge — the "we helped NL brands succeed; now we help DE ones" story.</div>
+    </div>
+  </div>
+
+  <!-- Pay. -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:30</div>
+      <div>
+        <div class="company-name">Pay.</div>
+        <div class="company-contact">Merle Leerkotte <span class="confirmed-badge no">Appointment sent</span></div>
+        <div class="company-meta">No booth · Netherlands</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-payments" style="justify-self:end;">PSP Netherlands</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch payment service provider (PSP). Offers all NL/EU payment methods: iDEAL, BNPL (Riverty, Billink, Klarna), credit cards, SEPA. Provides all-in-one payment orchestration for webshops. Particularly strong in BNPL aggregation — one integration gives access to all major pay-later providers. Also offers point-of-sale and subscription payment solutions.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">BNPL aggregation through single integration is their key differentiator — no need to integrate Klarna, Riverty, Billink separately. Easy activation of new payment methods from dashboard. Focus on NL/Benelux webshop needs. Clean API with good developer experience. Flexible pricing structure. Also provides reporting and fraud monitoring tools.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Established PSP — solid revenue; confirm events allocation level</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Merle likely BD or partnerships — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE payment methods (SEPA, Sofort, Klarna) expansion is natural</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>DE coverage needed before pitching — assess their market status</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Pay.'s BNPL aggregation story is compelling for DE webshops who want all major pay-later options without 3 separate integrations. Berlin Expo gives them access to the very webshops they want to convert. Particularly relevant as BNPL adoption in Germany accelerates.</div>
+    </div>
+  </div>
+
+  <!-- Trustpilot -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:00</div>
+      <div>
+        <div class="company-name">Trustpilot</div>
+        <div class="company-contact">Michelle Wrede <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">No booth · Copenhagen, Denmark (London listed)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-reviews" style="justify-self:end;">Reviews Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Global consumer review platform. 300M+ reviews, 1.2M+ businesses. Open platform: any consumer can review any business. Businesses can claim profiles, respond to reviews, invite customers to review, and display widgets. SEO benefit: Trustpilot stars appear in Google search results. Used heavily in e-commerce for trust building. Listed on London Stock Exchange (2021).</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Most recognised review platform in Europe — particularly trusted by German consumers. Stars in Google SERP = direct conversion impact. Open platform (can't delete negative reviews) = genuine trust signal. 300M+ reviews = massive data asset. Google Shopping integration. Strong brand recognition across EU markets including DE.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Listed company — dedicated events and partnership budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Michelle likely DACH sales lead — confirm events authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE e-commerce trust is a pain point — Trustpilot is the solution</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Always investing in DE market — persistent and active DACH sales</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German consumers are among the most review-dependent in Europe before making purchases. Trustpilot = trust in the DE market. Berlin Expo is full of brands who need that trust signal. A Trustpilot sponsored session on "building consumer trust in Germany" fills a room and generates leads.</div>
+    </div>
+  </div>
+
+  <!-- MultiSafepay Day 2 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:30</div>
+      <div>
+        <div class="company-name">MultiSafepay</div>
+        <div class="company-contact">Gisele Feth <span class="confirmed-badge no">Appointment sent</span></div>
+        <div class="company-meta">No booth · Amsterdam, NL (repeat — different contact)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-payments" style="justify-self:end;">PSP / Payments</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch PSP (see NG Day 1 entry for full profile). Same company, different contact — Gisele Feth. This appears to be a second meeting with MultiSafepay, possibly with the DACH/international team rather than the NL team. 18,000+ webshops, 200+ payment methods, 25+ platform plugins. Strong EU expansion track record.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Independent Dutch PSP with full EU coverage. 200+ payment methods including all DE local methods. Free plugins for all major platforms. Strong developer community. Transparent pricing. ISO 27001 + PCI DSS certified. Gisele may be the DACH or international partnership lead — potentially higher authority for Berlin Expo decision.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>18,000+ clients — established revenue, solid events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Gisele may be DE/international lead — potentially stronger authority than NL contact</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE expansion = core to their EU growth strategy</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active EU expansion — leverage dual-contact dynamic to accelerate decision</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Meeting both NL and international contacts at MultiSafepay is an opportunity — align their story between NG Day 1 and CG Day 2. If Gisele owns the DE/international budget, this is where the deal gets done. Pitch a multi-year preferred payments partner arrangement.</div>
+    </div>
+  </div>
+
+  <!-- Klarna -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">17:00</div>
+      <div>
+        <div class="company-name">Klarna</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">No booth · Stockholm, Sweden (Global BNPL leader)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-bnpl" style="justify-self:end;">Global BNPL Leader</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Swedish BNPL and financial services giant. 85M+ consumers in 17 countries. 500,000+ merchant partners. Klarna App, pay-in-4, pay-now, pay-later, instalments. Active in DE, NL, US, UK, AU and all major EU markets. Strong brand in Germany — one of the most trusted financial brands. IPO planned. Also offers Klarna Ads Network and Klarna Shopping.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Dominant in Germany — largest BNPL by consumer recognition in DE. App-based shopping experience (not just checkout tool). Klarna Ads Network = unique media offering for e-commerce brands. 85M consumers = enormous reach for merchant advertising. Social shopping features. IPO momentum = massive marketing investment. "Shop Now Pay Later" is synonymous with Klarna in DE.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Unicorn heading to IPO — massive marketing and events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — target DACH partnerships or BENL team</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE is their #1 market globally — always investing</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>IPO momentum = major marketing investment cycle — pitch now</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany is Klarna's biggest market outside Sweden. Berlin Expo is THE German e-commerce event. Klarna as headline sponsor is a natural fit — they already own the BNPL category in DE minds. Pitch platinum or headline with naming rights for the payments track. This is an anchor partner conversation.</div>
+    </div>
+  </div>
+
+  <!-- Cloudsuite -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge spontaneous">SPONTANEOUS</div>
+      <div>
+        <div class="company-name">Cloudsuite</div>
+        <div class="company-contact">Dennis Zuurhout</div>
+        <div class="company-meta">No booth · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-erp" style="justify-self:end;">ERP / E-commerce</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch ERP and e-commerce integration specialist. Provides cloud-based ERP implementations and integrations for SME e-commerce companies. Helps webshops connect their e-commerce platform to financial and business management systems. Focus on automating back-office processes to support e-commerce growth. Works with Exact, AccountView and similar NL SME ERP systems.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">ERP-to-e-commerce integration expertise with NL SME focus. Cloud-native implementations reduce total cost vs on-premise. Fast implementation methodology for growing webshops. Financial automation (invoicing, accounting) integrated with e-commerce order flow. Appeals to the mid-market that outgrows spreadsheets but isn't ready for SAP.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>SME-focused company — moderate events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Dennis likely founder or senior — verify authority on floor</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE SMEs digitizing operations = core market opportunity</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Spontaneous meeting — assess interest and budget capacity in conversation</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German SME webshops face the same ERP chaos as Dutch ones — disconnected accounting, manual order processing, stock errors. Cloudsuite's solution sells itself to this audience. Berlin Expo gives them access to hundreds of DE brands at exactly the growth stage they serve.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- NG DAY 2                                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="ng-day2" class="section page-break">
+  <div class="section-header">
+    <span class="section-badge">NG Rep</span>
+    <h2 class="section-title">Day 2 Meetings</h2>
+    <span class="section-count">16 companies</span>
+  </div>
+
+  <!-- Production Heroes -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:00</div>
+      <div>
+        <div class="company-name">Production Heroes</div>
+        <div class="company-contact">Dolf Hendrik <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 925 · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-manufacturer" style="justify-self:end;">Product Manufacturing</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch strategic partner for product development and manufacturing. End-to-end service: concept, design, production, delivery. Global network of trusted factories. Helps brands develop custom products and bring them to market. Focus on e-commerce brands who want to manufacture their own products (white label or custom). Rated 8.2/10 by clients.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Full-service manufacturing partner — not just sourcing. Own design capabilities + factory network = seamless handoff. European-based management of Asian production. Particularly valuable for e-commerce brands that want to develop unique products vs reselling. "Work with you, not for you" philosophy. Strong client rating (8.2/10) demonstrates service quality.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Specialty firm — events budget depends on client acquisition strategy</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Dolf likely founder or senior director — strong authority expected</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE D2C brands developing products = their exact client profile</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess if they have active DE client pipeline or interest</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German D2C brands building their own products are increasingly common — they need exactly what Production Heroes offers. Berlin Expo is where these ambitious brand-builders are. One new DE client relationship from the expo could be worth 6 figures in production contracts.</div>
+    </div>
+  </div>
+
+  <!-- BigCommerce -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">10:30</div>
+      <div>
+        <div class="company-name">BigCommerce</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">No booth · Austin, TX USA (NASDAQ listed)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-platform" style="justify-self:end;">E-commerce Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">US-based SaaS e-commerce platform (NASDAQ: BIGC). Open SaaS model: enterprise features with no additional transaction fees. Serves mid-market to enterprise B2C and B2B. 60,000+ online stores globally. Headless-ready with composable commerce architecture. Clients: Skullcandy, Ben & Jerry's, Burrow. Strong B2B features: custom pricing, quote management, multi-storefront.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">No transaction fees on any plan (vs Shopify's 0.5-2%). Open API: true headless and composable. Multi-storefront from one admin. Strong out-of-the-box SEO. B2B features built-in (not afterthought). Public company = financial stability. 600+ app integrations. Particularly competitive for high-volume B2C and B2B merchants who outgrow Shopify.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>NASDAQ-listed company — significant EU marketing and events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — target EU/DACH marketing or channel team</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE is underserved by BigCommerce vs Shopify — growth opportunity</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>EU growth is strategic priority — assess current DACH investment level</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">BigCommerce is underrepresented in Germany vs Shopify and Shopware. Berlin Expo is the perfect platform to plant the flag in DE market. Position as the "enterprise alternative for growing DE brands who need composable commerce without transaction fees."</div>
+    </div>
+  </div>
+
+  <!-- Perspective -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:00</div>
+      <div>
+        <div class="company-name">Perspective</div>
+        <div class="company-contact">Viktor Klimovych <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 201 · NL/EU</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-saas" style="justify-self:end;">E-commerce SaaS</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Mobile-first funnel and landing page builder for e-commerce and DTC brands. Creates interactive mobile experiences (quizzes, product finders, conversational funnels) that outperform standard landing pages on mobile. Particularly strong for Facebook/Instagram ad funnels. Used by growth marketers who spend heavily on paid social and want better ROAS.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Mobile-first by design — 70%+ of e-commerce traffic is mobile but most landing pages aren't optimised. Conversational/quiz format increases engagement and product matching. No-code builder for marketers. Deep integration with Meta Ads, TikTok, Google. 3-4x conversion improvement cited by clients vs static landing pages. Particularly strong for DTC brands running volume social ads.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Growing SaaS — events spend depends on current growth phase</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Viktor likely founder or BD lead — confirm authority level</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE DTC brands scaling paid social = perfect client profile</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess whether DE is active in their current marketing strategy</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German DTC brands are rapidly scaling paid social — and struggling with mobile conversion. Perspective solves the exact problem they face. Berlin Expo is full of growth marketers who will immediately understand the value proposition. Demo the product on the floor — conversion lifts speak louder than slides.</div>
+    </div>
+  </div>
+
+  <!-- Sylius -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">11:30</div>
+      <div>
+        <div class="company-name">Sylius</div>
+        <div class="company-contact">Przemyslaw Polec <span class="confirmed-badge tbc">TBC</span></div>
+        <div class="company-meta">No booth · Poland</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-platform" style="justify-self:end;">Open-source E-commerce</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Open-source PHP/Symfony e-commerce framework. Used as the foundation for custom, complex e-commerce solutions. Target: developers and agencies building bespoke e-commerce for mid-market to enterprise clients. B2B and B2C capable. Known for extreme flexibility and customisability vs SaaS platforms. Strong Eastern European developer community. Symfony-based = enterprise PHP standard.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Unlimited customisation vs SaaS constraint. No licence fees (open source). Symfony-based = massive PHP developer pool. Strong for complex e-commerce: custom pricing, multi-tenant, unusual business models. Growing commercial ecosystem with plugins and agencies. Appealing to brands that outgrow Shopify's SaaS limitations but want less complexity than Magento enterprise.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Open-source company — commercial revenue from enterprise tier and support</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Przemyslaw likely partnerships/commercial lead — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE PHP developer community and custom e-commerce projects = natural audience</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>TBC status — confirm meeting and assess Berlin Expo interest</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany has a massive PHP developer ecosystem and a culture of custom enterprise software. Sylius is perfectly positioned for the DE market where brands want bespoke solutions. Berlin Expo is where tech decision-makers and CTOs come — the right audience for an open-source framework pitch.</div>
+    </div>
+  </div>
+
+  <!-- TrackBee -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:00</div>
+      <div>
+        <div class="company-name">TrackBee</div>
+        <div class="company-contact">Nicky van Leeuwen <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">No booth · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-tracking" style="justify-self:end;">E-commerce Analytics</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Advanced e-commerce tracking and analytics platform. Goes beyond standard GA4 by providing server-side tracking, attribution modelling, and profit-based analytics. Shows real profit per channel/campaign after COGS, shipping, and returns. Integrates with major ad platforms to send back enriched conversion data. Helps e-commerce brands make data-driven decisions on ad spend allocation.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Profit-centric analytics — not just revenue, but actual margin per channel. Server-side tracking solves cookie/ad blocker data loss. Multi-touch attribution built in. Connects back to Meta, Google, TikTok with enriched data for better algorithm optimization. Made specifically for e-commerce P&amp;L thinking. Turns raw tracking into actionable margin decisions.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Scale-up — growing ARR; selective but active events investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Nicky likely founder or commercial lead — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>Every DE e-commerce brand wasting ad spend needs better attribution</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active growth phase — right time to pitch DE market entry via Berlin Expo</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German e-commerce brands collectively waste millions on poorly attributed ad spend. TrackBee's profit-based analytics pitch is compelling and tangible. Berlin Expo gives them direct access to DE marketing teams who feel this pain every month. One session on "knowing your actual ROAS" fills the room.</div>
+    </div>
+  </div>
+
+  <!-- Rewize Day 2 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">12:30</div>
+      <div>
+        <div class="company-name">Rewize</div>
+        <div class="company-contact">Paolo Caneparo <span class="confirmed-badge tbc">TBC</span></div>
+        <div class="company-meta">No booth (repeat from NG Day 1)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-oms" style="justify-self:end;">AI Inventory Intelligence</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-driven inventory optimization platform (see NG Day 1 entry for full profile). Second meeting at WVD — different contact (Paolo Caneparo). Rewize is actively investing in WVD presence, appearing on both days with different contacts. This suggests genuine e-commerce market commitment and multiple decision-makers available.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">AI inventory forecasting with financial/margin focus. Automated purchasing recommendations. Fast implementation. ML-based demand prediction for seasonal e-commerce patterns. Meeting with two different contacts at WVD suggests a larger commercial team and potentially easier deal progression if both are engaged simultaneously.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>Two-day presence at WVD = meaningful investment → growing company</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Paolo likely sales lead or international BD — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE e-commerce inventory challenges are identical to NL ones</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>TBC — coordinate with NG Day 1 contact to align Berlin Expo pitch</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Two contacts at WVD = coordinate your pitch between Day 1 and Day 2 meetings. Paolo may be the commercial closer vs the Day 1 introductory contact. Berlin Expo pitch: align both contacts on the DE opportunity and push for a decision by end of WVD.</div>
+    </div>
+  </div>
+
+  <!-- Mondu -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:00</div>
+      <div>
+        <div class="company-name">Mondu</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">No booth · Berlin, Germany</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-bnpl" style="justify-self:end;">B2B BNPL</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">B2B Buy Now Pay Later platform. Founded 2021 in Berlin. Enables B2B e-commerce companies to offer net payment terms (net 30, 45, 60, 90 days) and instalment options to their business customers. Mondu takes the credit risk — merchants get paid immediately. Targets B2B webshops, wholesale and distribution. Raised $57M. Active in DE, AT, NL, UK.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Exclusively B2B BNPL — fills the gap that B2C BNPL providers ignore. Merchant gets paid immediately while buyer gets net terms. Risk management handles credit checks. SEPA direct debit, bank transfer, and instalment options. Integrates with major e-commerce platforms and B2B checkout flows. Berlin-based = native German market expertise. $57M raised.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>$57M raised — significant marketing and events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — find partnerships or commercial lead</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>B2B e-commerce is their entire business — Berlin Expo is perfect</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Berlin-based company at a Berlin expo — easy "yes" if framed correctly</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Mondu is a Berlin company targeting B2B e-commerce. Berlin Expo IS their home market event. The pitch practically writes itself: "Join the B2B e-commerce event in your home city and meet hundreds of wholesalers and distributors who need your payment terms." Aim for the B2B track sponsorship.</div>
+    </div>
+  </div>
+
+  <!-- Spotler -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">13:30</div>
+      <div>
+        <div class="company-name">Spotler</div>
+        <div class="company-contact">Niels den Daas <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 207 · NL (international)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketing" style="justify-self:end;">Marketing Automation</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch marketing automation and e-commerce optimisation platform. Suite includes: email marketing, site search/merchandising (Activate), CRM, form builder, landing pages, web personalisation. Used by 2,500+ e-commerce clients in Benelux. GDPR compliant. Also active in DE market. Factor Blue is a Spotler partner (Activate Search). Multiple integration partnerships across EU.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Full marketing automation suite vs point solutions — one vendor, one contract. Spotler Activate: AI-powered search and merchandising (Factor Blue case study = real-world proof). GDPR-native — built in NL with EU compliance in mind. 2,500+ e-commerce clients = proven SME track record. Multiple product lines = upsell potential for existing clients.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>2,500+ clients — established revenue; active events marketing investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Niels likely commercial lead with confirmed meeting = good authority signal</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE e-commerce marketing automation market is large and growing</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active events investment (Booth 207) = strong buying signal for Berlin Expo</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Spotler's full marketing suite is a compelling DE pitch — German e-commerce brands want everything in one GDPR-compliant platform. Berlin Expo gives them direct access to exactly this audience. Their search/merchandising module alone is worth a demo at the event.</div>
+    </div>
+  </div>
+
+  <!-- Omiteo -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:00</div>
+      <div>
+        <div class="company-name">Omiteo</div>
+        <div class="company-contact">Rudolf van Rooij <span class="confirmed-badge yes">Confirmed (catering area)</span></div>
+        <div class="company-meta">Catering area (Hall 7/8) · NL</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-cms" style="justify-self:end;">Commerce / Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch e-commerce platform and consultancy. Builds and optimises e-commerce platforms for mid-market clients. Focus on delivering sustainable digital commerce solutions that grow with the business. Rudolf van Rooij is the key contact — note that Michel Van De Wiel is also aware of the meeting. Flexible meeting: catering area, no strict agenda on event days.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Flexible commercial approach — willing to meet informally in catering area suggests entrepreneurial, relationship-driven culture. Connection to Michel Van De Wiel suggests broader network or partnership angle. Dutch mid-market e-commerce focus with consultancy depth. Rudolf is directly reachable — good sign for decision-making speed.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess on the floor — informal meeting suggests entrepreneurial stage</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot green"></div>Rudolf confirmed personally — likely decision maker</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot yellow"></div>Understand their DE interest and current client geography</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Informal meeting — use it to qualify interest; follow up after event</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">The informal catering meeting is an opportunity for a genuine conversation rather than a formal pitch. Use it to understand their business and DE ambitions. The Berlin Expo pitch: if they serve DE clients or want to, this is the most targeted e-commerce event in Germany. Be human, be curious — deals often start with coffee.</div>
+    </div>
+  </div>
+
+  <!-- Slimbox -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">14:30</div>
+      <div>
+        <div class="company-name">Slimbox</div>
+        <div class="company-contact">Filip Roose <span class="confirmed-badge tbc">TBC</span></div>
+        <div class="company-meta">No booth · Belgium</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-packaging" style="justify-self:end;">Packaging Optimization</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Belgian packaging optimization technology company. Creates right-size packaging on demand using automated carton cutting machines. Reduces packaging waste, lowers dimensional weight shipping costs, and improves sustainability metrics. Used by e-commerce fulfilment centres and logistics companies. Hardware (automated cutter) + software (order integration) solution. Cuts custom-sized boxes in seconds.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Hardware + software combined solution — not just software. Right-size packaging reduces dimensional weight shipping costs (up to 30% savings). Sustainability angle: less filler, less material, smaller carbon footprint. Each box is custom-cut to order size — eliminates "air shipping." EU-grown — Belgium-based with expansion across Europe. Strong ROI story for high-volume shippers.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>Hardware company — investment-heavy but strong ROI story; assess stage</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Filip likely founder or commercial lead — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE fulfilment centres and e-commerce brands = natural target market</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>TBC status — confirm meeting and assess DE expansion plans</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German e-commerce and logistics companies face rising shipping costs and sustainability pressure from both consumers and regulation. Slimbox solves both problems simultaneously. Berlin Expo is where DE warehouse and logistics decision-makers come — the exact buyer for Slimbox's technology.</div>
+    </div>
+  </div>
+
+  <!-- Salesmanago -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:00</div>
+      <div>
+        <div class="company-name">SALESmanago</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">No booth · Krakow, Poland</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-marketing" style="justify-self:end;">Marketing Automation AI</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Polish AI-powered marketing automation and Customer Data Platform (CDP). Used by 3,000+ e-commerce brands globally including Stradivarius, Reserved, Crocs. Features: email/SMS automation, behavioural targeting, predictive analytics, product recommendations, website personalisation. Central European leader with growing Western EU presence. Strong e-commerce vertical focus.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">AI-native CDP from Central Europe — deep EU regulatory knowledge with GDPR compliance baked in. Works at e-commerce scale (millions of contacts). Hyper-personalisation engine powered by behavioural ML. 3,000+ clients = proven enterprise track record. Particularly strong for fashion and apparel brands. CDP + marketing automation in one = no separate tools needed.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>3,000+ enterprise clients — significant revenue and events investment</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — identify DACH or NL partnerships lead</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE e-commerce is a major growth market for CEE software companies</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Assess their current DE presence and investment plans</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">SALESmanago's AI-powered personalisation is exactly what German fashion and retail brands need to compete with Amazon and Zalando. Berlin Expo is where these brands' CTOs and CMOs come. Position SALESmanago as the CDP that makes every DE webshop act like a data-driven marketplace.</div>
+    </div>
+  </div>
+
+  <!-- nShift -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">15:30</div>
+      <div>
+        <div class="company-name">nShift</div>
+        <div class="company-contact">Anna Ghica <span class="confirmed-badge yes">Confirmed</span></div>
+        <div class="company-meta">Booth 50 · London / Oslo (pan-European)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-shipping" style="justify-self:end;">Shipping / Delivery Mgmt</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Leading European shipping and delivery management platform. Formed from merger of nShift + Unifaun + Transsmart + Consignor. 17,000+ e-commerce brands and 1,000+ carriers connected. Multi-carrier label generation, delivery checkout optimization, returns management, carrier performance analytics. Used by major EU retailers. Covers 200+ countries and 1,000+ carriers.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">European carrier network depth is unmatched — 1,000+ carriers. Multi-country rollout from single integration. Delivery checkout optimization increases conversion at checkout. Acquisition consolidation = enterprise scale across NL, SE, NO, DE, UK. Analytics on carrier performance helps optimize shipping strategy. Partner with CheapCargo at WVD Booth 50 — coordination opportunity.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>PE-backed, post-merger company — major events and marketing budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Anna likely regional BD or partnerships lead — confirm authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE carrier coverage is excellent — Berlin Expo is natural market event</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Post-merger growth mode — actively investing in all EU markets</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">nShift covers 1,000+ carriers including all major DE ones (DHL, DPD, Hermes, GLS, UPS). Berlin Expo gives them direct access to DE e-commerce brands who want to optimise their delivery checkout and carrier mix. Position as the "delivery platform for serious DE retailers."</div>
+    </div>
+  </div>
+
+  <!-- Lightspeed -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:00</div>
+      <div>
+        <div class="company-name">Lightspeed</div>
+        <div class="company-contact">Jelmer Laven</div>
+        <div class="company-meta">No booth · Montreal / Amsterdam (NYSE listed)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-platform" style="justify-self:end;">POS / E-commerce Platform</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">NYSE-listed unified commerce platform (POS + e-commerce + inventory + payments). Serves restaurants, retail and golf verticals. 300,000+ customer locations. Revenue: $900M+ (2024). Covers omnichannel: in-store POS, online store, marketplace integrations. Lightspeed Payments included. Strong in hospitality and specialty retail (fashion, sports, outdoor). Active in NL and EU markets.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">True unified commerce — POS + e-commerce + inventory in one system. No disconnect between online and offline stock. Vertical-specific: built for specialty retail and hospitality (not a generic platform). Integrated payments. 300,000+ locations = proven enterprise scale. NYSE-listed = financial stability. Amsterdam office = genuine EU market commitment.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>$900M+ revenue, NYSE-listed — major EU events and marketing budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Jelmer reached via WWV — confirm authority and interest level</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE specialty retail is a massive and fragmented market — perfect fit</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Active EU expansion — assess their DACH marketing priorities</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German specialty retailers (fashion boutiques, outdoor stores, restaurants) are underserved by unified commerce technology. Lightspeed's vertical-specific approach is a compelling pitch. Berlin Expo gives them access to exactly these DE retail decision-makers. A Lightspeed keynote on "unified commerce for DE specialty retail" would be a draw.</div>
+    </div>
+  </div>
+
+  <!-- Hyva -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">16:30</div>
+      <div>
+        <div class="company-name">Hyva</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">No booth · NL (Magento/Adobe Commerce frontend)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-headless" style="justify-self:end;">Magento Frontend / Headless</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">High-performance Magento/Adobe Commerce frontend framework. Replaces the traditional Magento frontend (Luma) with a dramatically faster, modern alternative built on Tailwind CSS and Alpine.js. Result: 3-5x faster page loads for Magento stores. Over 500 Magento agencies have built on Hyva. Growing ecosystem of Hyva-compatible extensions and themes.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Solves Magento's #1 pain point — slow frontend. 3-5x page speed improvement without switching platforms. Adopted by 500+ agencies globally = massive ecosystem. Lower development complexity vs PWA headless. Compatible with most Magento extensions (unlike PWA/headless). Dutch-born but globally adopted. Revenue model: per-store licence + agency ecosystem.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>500+ agency partners generating licence revenue — solid events budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — find commercial or partnerships lead at WVD</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE Magento shops (thousands of them) desperately need page speed</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Active global growth — assess Berlin Expo vs their existing events presence</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Germany has one of the highest Magento install bases in Europe. Every Magento store in DE is a potential Hyva customer. Berlin Expo brings together Magento agencies (their channel partners) and Magento store owners (their end customers) in one room. Sponsor the Magento track.</div>
+    </div>
+  </div>
+
+  <!-- CM.com -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge">17:00</div>
+      <div>
+        <div class="company-name">CM.com</div>
+        <div class="company-contact">Contact TBC</div>
+        <div class="company-meta">No booth · Breda, NL (Euronext listed)</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-conversational" style="justify-self:end;">Conversational Commerce</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">Dutch conversational commerce and communications platform. Listed on Euronext (2020). Offers: WhatsApp Business API, SMS, voice, chatbots, payment links, e-commerce integrations. Used by brands to sell and serve customers via messaging channels. Also provides payment solutions (IDEAL, credit card) embedded in conversations. 70,000+ customers. Revenue €300M+.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Unique combination of communications + payments in one platform. WhatsApp Business API partner = access to the most-used messaging app in NL/DE. E-commerce brands can take orders, process payments and handle customer service all in WhatsApp. Dutch-born = deep EU compliance knowledge. Euronext listed = financial stability. Scale: 70,000+ customers across EU.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot green"></div>€300M+ revenue, Euronext listed — major events and partnership budget</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot red"></div>No contact confirmed — find e-commerce or DACH partnerships lead</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>German WhatsApp usage is high — conversational commerce is a growth area</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot green"></div>Active EU expansion — always investing in B2B e-commerce channels</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">German consumers are increasingly buying via WhatsApp and messaging channels — CM.com owns this space. Berlin Expo's e-commerce audience is exactly the group ready to add conversational commerce to their stack. A CM.com "WhatsApp selling" session would generate enormous interest.</div>
+    </div>
+  </div>
+
+  <!-- Luigis Box -->
+  <div class="card">
+    <div class="card-header">
+      <div class="time-badge spontaneous">SPONTANEOUS</div>
+      <div>
+        <div class="company-name">Luigi's Box</div>
+        <div class="company-contact">Marta Kwiatkowska</div>
+        <div class="company-meta">No booth · Slovakia · Already in PD</div>
+      </div>
+      <div></div>
+      <div class="cat-pill cat-search" style="justify-self:end;">Search &amp; Discovery</div>
+    </div>
+    <div class="card-body">
+      <div class="card-col">
+        <div class="col-label">What They Do</div>
+        <div class="col-text">AI-powered product search and discovery platform for e-commerce. Site search, recommendations, analytics, listing pages. Used by 2,500+ e-commerce stores. Based in Slovakia. Covers: intelligent search with typo tolerance, synonyms, personalised recommendations, A/B testing, analytics. Integrates with Shopify, Magento, WooCommerce, and custom platforms. Growing EU presence.</div>
+      </div>
+      <div class="card-col">
+        <div class="col-label">What Makes Them Unique</div>
+        <div class="col-text">Full discovery suite: search + recommendations + analytics in one. AI-powered with real merchandising control. Strong ROI story: 10-35% revenue uplift from improved search. Transparent analytics show why recommendations are made. No-code implementation for basic setups. 2,500+ stores = proven scale. Growing from CEE base to Western EU — Berlin Expo is a natural expansion step.</div>
+      </div>
+    </div>
+    <div class="bant-row">
+      <div class="bant-cell"><div class="bant-label">Budget</div><div class="bant-val"><div class="bant-dot yellow"></div>CEE-based scale-up — growing ARR; selective Western EU events spend</div></div>
+      <div class="bant-cell"><div class="bant-label">Authority</div><div class="bant-val"><div class="bant-dot yellow"></div>Marta likely partnerships or sales — confirm budget authority</div></div>
+      <div class="bant-cell"><div class="bant-label">Need</div><div class="bant-val"><div class="bant-dot green"></div>DE e-commerce = large audience who needs better search</div></div>
+      <div class="bant-cell"><div class="bant-label">Timeline</div><div class="bant-val"><div class="bant-dot yellow"></div>Already in PD — note says "make her book a spot at the event"</div></div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-label">Why They Should Join E-commerce Berlin Expo</div>
+      <div class="angle-text">Note says Marta is already in the pipeline — push for the event booking. Luigi's Box is expanding from CEE to Western EU; Berlin Expo is their gateway to the DE market. Their AI search ROI story is compelling and easy to demo. Close this one on the floor before she leaves.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  E-commerce Berlin Expo · Webwinkel Vakdagen Meeting Briefing · Confidential · Internal Use Only
+</footer>
+
+<script>
+  // Smooth scrolling nav
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(tab.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      }
+    });
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-tab').forEach(t => {
+      t.classList.toggle('active', t.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
